@@ -31,7 +31,7 @@ app.use(
 
             const token = authorizationHeader.replace("Bearer ", "")
 
-            console.log(token)
+        
 
             jwt.verify(token, process.env.JWT_SECRET,
                 (error, content)=>{
@@ -39,8 +39,8 @@ app.use(
                     if(content == null) {
                         console.log("Invalid token")
 
-                        res.json({
-                            message : "Invalid token"
+                        res.status(401).json({
+                            message : "invalid token"
                         })
 
                         
