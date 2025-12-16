@@ -50,7 +50,8 @@ export async function getAllProducts(req, res){
         // Using async-await
 
         const products = await Product.find()
-
+        console.log(products);
+        res.json(products);
     }else {
 
         Product.find({isAvailable : true}).then(
